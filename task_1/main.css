@@ -14,13 +14,13 @@
     flex-direction: column;
     background: lightblue;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     padding-top: 100px;
 }
 h1{
     font-size: 50px;
 }
-form{
+#form1form{
     display: flex;
     gap: 50px;
 
@@ -29,14 +29,16 @@ input{
     width: 400%;
 }
 
-.result{
+.result {
     display: flex;
     justify-content: space-between;
     gap: 50px;
-ul{
+}
+#list{
     border: 1px;
     height: 70vh;
-}
+    border: 1px;
+
 }
 .buttons{
     display: flex;

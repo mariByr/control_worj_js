@@ -35,3 +35,6 @@ const validData= text.match(/^\s*([\p{L}\p{M}\p{N}_-]+)\s*=\s*([\p{L}\p{M}\p{N}_
 })
 loadFromStorage();
  renderList();
+ sortName.addEventListener('click', () => {
+
+ })
