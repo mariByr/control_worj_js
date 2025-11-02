@@ -44,9 +44,12 @@ fetch('https://jsonplaceholder.typicode.com/users')
 
             divKontainer.appendChild(divUser)
 
-            btnDetail.addEventListener('click', (e) => {
-                localStorage.setItem('selectedUser', JSON.stringify(user));
-                window.location.href = 'user-details.html'
-            })
-        }
+
+                btnDetail1.addEventListener('click', () => {
+                    let url = new URL('user-details.html', window.location.origin);
+                    url.searchParams.set('id', user.id);
+                    window.location.href = url;
+                });
+
+                }
     })
