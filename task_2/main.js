@@ -45,10 +45,10 @@ fetch('https://jsonplaceholder.typicode.com/users')
             divKontainer.appendChild(divUser)
 
 
-                btnDetail1.addEventListener('click', () => {
-                    let url = new URL('user-details.html', window.location.origin);
+                btnDetail.addEventListener('click', () => {
+                    let url = new URL('user-details.html',  window.location.href);
                     url.searchParams.set('id', user.id);
-                    window.location.href = url;
+                    window.location.href = url.href;
                 });
 
                 }
