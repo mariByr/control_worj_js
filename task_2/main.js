@@ -50,6 +50,6 @@ fetch('https://jsonplaceholder.typicode.com/users')
                     url.searchParams.set('id', user.id);
                     window.location.href = url.href;
                 });
-
+localStorage.setItem('users', JSON.stringify(usersObject));
                 }
     })
