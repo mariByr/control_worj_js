@@ -40,22 +40,22 @@ const founduser = users.find(user=>{
 function renderObject(obj) {
     function renderValue(value, label = '') {
         const container = document.createElement('div');
-        container.style.marginLeft = '8px';
-
+        container.classList.add('for-block');
+        // container.style.marginLeft = '8px';
         if (value === null || value === undefined) {
             const p = document.createElement('p');
-            p.textContent = `${label}: ${value}`;
+            p.classList.add('user-p');
+            p.innerText = `${label}: ${value}`;
             container.append(p);
             return container;
         }
-
         if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
             const p = document.createElement('p');
-            p.textContent = label ? `${label}: ${value}` : String(value);
+            p.innerText= label ? `${label}: ${value}` : String(value);
+            p.classList.add('user-p');
             container.append(p);
             return container;
         }
-
         if (Array.isArray(value)) {
             const wrapper = document.createElement('div');
             if (label) {
@@ -74,7 +74,6 @@ function renderObject(obj) {
             container.append(wrapper);
             return container;
         }
-
         if (typeof value === 'object') {
             const block = document.createElement('div');
             if (label) {
@@ -84,54 +83,72 @@ function renderObject(obj) {
                 block.append(h);
             }
             for (const key in value) {
-                if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+                // if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
                 const child = renderValue(value[key], key);
                 block.append(child);
             }
             container.append(block);
             return container;
         }
-
         const p = document.createElement('p');
         p.textContent = `${label}: ${String(value)}`;
         container.append(p);
         return container;
     }
-
-    const root = document.createElement('div');
-    root.className = 'rendered-object';
-
+    const createdObject = document.createElement('div');
+    createdObject.className = 'rendered-object';
     if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
         for (const key in obj) {
             if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
             const child = renderValue(obj[key], key);
-            root.append(child);
+            createdObject.append(child);
         }
     } else {
-        root.append(renderValue(obj));
+        createdObject.append(renderValue(obj));
     }
-
-    return root;
+    return createdObject;
 }
-
 infoDiv.append(renderObject(founduser));
-
 
 const btnPosts = document.createElement('button');
 btnPosts.className = 'btnPosts';
 btnPosts.innerText = 'posts of current user';
+infoDiv.append(btnPosts);
+    btnPosts.addEventListener('click', async () => {
+        // знайти або створити контейнер одразу ПІСЛЯ кнопки
+        let divPosts = document.querySelector('#posts-container');
+        if (!divPosts) {
+            divPosts = document.createElement('div');
+            divPosts.id = 'posts-container';
+            divPosts.className = 'posts';
+            infoDiv.appendChild(divPosts);
+        } else {
+            // очистити попередній вміст, щоб не дублювати
+            divPosts.innerHTML = '';
+        }
+        try {
+            const res = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${founduser.id}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const postObjects = await res.json();
 
-btnPosts.addEventListener('click', () => {
-    fetch(`https://jsonplaceholder.typicode.com/posts?userId=${founduser.id}`)
-        .then(res => res.json())
-        .then(postObjects => {
-            console.log(postObjects); // перевірка
-            for (const postObject of postObjects) { const titlePost = document.createElement('p');
-                titlePost.textContent = postObject.title;
-                infoDiv.append( titlePost);
+            // рендеримо заголовки
+            for (const postObject of postObjects) {
+                const divtitlePost = document.createElement('div');
+                // або div
+                const pTitle = document.createElement('p');
+                // titlePost.className = 'post-title';
+                pTitle.innerText = postObject.title;
+                const detailPost = document.createElement('button');
+                detailPost.innerText = 'detailPost';
+                detailPost.addEventListener('click', () => {
+                    localStorage.setItem('currentPost', JSON.stringify(postObject));
+                    location.href = 'post-details.html';
+                });
+                divtitlePost.append(pTitle,detailPost);
+                divPosts.appendChild(divtitlePost);
             }
-        })
-        .catch(err => console.error(err));
-});
+        } catch (err) {
+            console.error('Failed to load posts:', err);
+        }
 
-infoDiv.appendChild(btnPosts);
+    });
