@@ -12,10 +12,7 @@
 // 6 Каждому посту додати кнопку/посилання, при кліку на яку відбувається перехід на сторінку post-details.html, котра має детальну інфу про поточний пост.
 //
 // На странице post-details.html:
-// 7 Вивести всю, без виключення, інформацію про об'єкт post на який клікнули .
-// 8 Нижчє інформаці про пост, вивести всі коментарі поточного поста (ендпоінт  - https://jsonplaceholder.typicode.com/posts/POST_ID/comments)
-//
-// Стилизація проєкта -
+/// Стилизація проєкта -
 // index.html - всі блоки з user - по 2 в рядок. кнопки/аосилвння розташувати під інформацією про user.
 // user-details.html - блок з інфою про user зверху сторінки. Кнопка нижчє, на 90% ширини сторінки, по центру.
 // блоки з короткою іфною про post - в ряд по 5 .
@@ -25,9 +22,7 @@ const divKontainer = document.querySelector('.users-container');
 fetch('https://jsonplaceholder.typicode.com/users')
     .then(value => value.json())
     .then(usersObject => {
-        console.log(usersObject);
-        // const {users} = usersObject;
-        for (const user of usersObject) {
+            for (const user of usersObject) {
             const divUser = document.createElement('div');
             divUser.classList.add('user-block');
             const idDate = document.createElement('p');
@@ -41,15 +36,11 @@ fetch('https://jsonplaceholder.typicode.com/users')
             btnDetail.classList.add('btnDetail');
             btnDetail.innerText = `detail`
             divUser.append(idDate, nameDate, btnDetail);
-
             divKontainer.appendChild(divUser)
-
+            localStorage.setItem('users', JSON.stringify(usersObject));
 
                 btnDetail.addEventListener('click', () => {
-                    // let url = new URL('user-details.html',  window.location.href);
-                    // url.searchParams.set('id', user.id);
-                    window.location.href = 'user-details.html';
+                    window.location.href = `user-details.html?id=${user.id}`;
                 });
-localStorage.setItem('users', JSON.stringify(usersObject));
                 }
     })

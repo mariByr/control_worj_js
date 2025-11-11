@@ -1,4 +1,12 @@
-const infoDiv= document.getElementById('user-info')
+// На странице user-details.html:
+// 4 Вивести всю, без виключення, інформацію про об'єкт user на який клікнули
+// 5 Додати кнопку "post of current user", при кліку на яку, з'являються title всіх постів поточного юзера
+// (для получения постов используйте эндпоинт c
+// 6 Каждому посту додати кнопку/посилання, при кліку на яку відбувається перехід на сторінку post-details.html, котра має детальну інфу про поточний пост.
+//
+// user-details.html - блок з інфою про user зверху сторінки. Кнопка нижчє, на 90% ширини сторінки, по центру.
+// блоки з короткою іфною про post - в ряд по 5 .
+const infoDiv= document.getElementById('page-wrapper')
 // const params = new URLSearchParams(window.location.search);
 // const userId = params.get('id'); // читаємо id з ?id
 // fetch(`https://jsonplaceholder.typicode.com/users/${userId}`)
@@ -33,82 +41,13 @@ const infoDiv= document.getElementById('user-info')
 //     .then(res => res.json())
 const url=new URL(location.href);
 const id=url.searchParams.get('id');
+const userId = +id
 const users = JSON.parse(localStorage.getItem('users'))
-const founduser = users.find(user=>{
-    return user.id==id;
+const foundUser = users.find(user=>{
+    return user.id===userId;
 })
-function renderObject(obj) {
-    function renderValue(value, label = '') {
-        const container = document.createElement('div');
-        container.classList.add('for-block');
-        // container.style.marginLeft = '8px';
-        if (value === null || value === undefined) {
-            const p = document.createElement('p');
-            p.classList.add('user-p');
-            p.innerText = `${label}: ${value}`;
-            container.append(p);
-            return container;
-        }
-        if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
-            const p = document.createElement('p');
-            p.innerText= label ? `${label}: ${value}` : String(value);
-            p.classList.add('user-p');
-            container.append(p);
-            return container;
-        }
-        if (Array.isArray(value)) {
-            const wrapper = document.createElement('div');
-            if (label) {
-                const h = document.createElement('h4');
-                h.textContent = label;
-                h.style.margin = '8px 0 4px';
-                wrapper.append(h);
-            }
-            const list = document.createElement('ol');
-            value.forEach(item => {
-                const li = document.createElement('li');
-                li.append(renderValue(item));
-                list.append(li);
-            });
-            wrapper.append(list);
-            container.append(wrapper);
-            return container;
-        }
-        if (typeof value === 'object') {
-            const block = document.createElement('div');
-            if (label) {
-                const h = document.createElement('h4');
-                h.textContent = label;
-                h.style.margin = '8px 0 4px';
-                block.append(h);
-            }
-            for (const key in value) {
-                // if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
-                const child = renderValue(value[key], key);
-                block.append(child);
-            }
-            container.append(block);
-            return container;
-        }
-        const p = document.createElement('p');
-        p.textContent = `${label}: ${String(value)}`;
-        container.append(p);
-        return container;
-    }
-    const createdObject = document.createElement('div');
-    createdObject.className = 'rendered-object';
-    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-        for (const key in obj) {
-            if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;
-            const child = renderValue(obj[key], key);
-            createdObject.append(child);
-        }
-    } else {
-        createdObject.append(renderValue(obj));
-    }
-    return createdObject;
-}
-infoDiv.append(renderObject(founduser));
+
+infoDiv.append(renderObject(foundUser));
 
 const btnPosts = document.createElement('button');
 btnPosts.className = 'btnPosts';
@@ -127,18 +66,19 @@ infoDiv.append(btnPosts);
             divPosts.innerHTML = '';
         }
         try {
-            const res = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${founduser.id}`);
+            const res = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${foundUser.id}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const postObjects = await res.json();
 
             // рендеримо заголовки
             for (const postObject of postObjects) {
                 const divtitlePost = document.createElement('div');
-                // або div
+                divtitlePost.classList.add('titlePost');
                 const pTitle = document.createElement('p');
-                // titlePost.className = 'post-title';
                 pTitle.innerText = postObject.title;
                 const detailPost = document.createElement('button');
+                detailPost.classList.add ('btn-detail');
+                  detailPost.innerText = 'detailPost';
                 detailPost.innerText = 'detailPost';
                 detailPost.addEventListener('click', () => {
                     localStorage.setItem('currentPost', JSON.stringify(postObject));
