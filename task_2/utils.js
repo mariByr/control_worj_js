@@ -2,7 +2,6 @@ function renderObject(obj) {
     function renderValue(value, label = '') {
         const container = document.createElement('div');
         container.classList.add('for-block');
-        // container.style.marginLeft = '8px';
         if (value === null || value === undefined) {
             const p = document.createElement('p');
             p.classList.add('user-p');
@@ -21,7 +20,7 @@ function renderObject(obj) {
             const wrapper = document.createElement('div');
             if (label) {
                 const h = document.createElement('h4');
-                h.textContent = label;
+                h.innerText = label;
                 h.style.margin = '8px 0 4px';
                 wrapper.append(h);
             }
@@ -39,12 +38,11 @@ function renderObject(obj) {
             const block = document.createElement('div');
             if (label) {
                 const h = document.createElement('h4');
-                h.textContent = label;
+                h.innerText = label;
                 h.style.margin = '8px 0 4px';
                 block.append(h);
             }
             for (const key in value) {
-                // if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
                 const child = renderValue(value[key], key);
                 block.append(child);
             }
@@ -52,12 +50,12 @@ function renderObject(obj) {
             return container;
         }
         const p = document.createElement('p');
-        p.textContent = `${label}: ${String(value)}`;
+        p.innerText= `${label}: ${String(value)}`;
         container.append(p);
         return container;
     }
     const createdObject = document.createElement('div');
-    createdObject.className = 'rendered-object';
+    createdObject.classList.add('rendered-object');
     if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
         for (const key in obj) {
             if (!Object.prototype.hasOwnProperty.call(obj, key)) continue;

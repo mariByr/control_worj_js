@@ -19,13 +19,31 @@ if (objectPost && typeof objectPost === 'object') {
         divDetails.appendChild(postDiv);
     }
 }
-const commentsDiv= document.createElement('div');
-commentsDiv.classList.add('wrapper-coments');
+const btnComments = document.createElement('button');
+btnComments.classList.add('btn-comment');
+btnComments.innerText = 'Comments for current post';
+divDetails.appendChild(btnComments);
+
+btnComments.addEventListener('click', () =>{
+    let commentsDiv = document.querySelector('.wrapper-comments');
+if(!commentsDiv)
+{ commentsDiv = document.createElement('div');
+commentsDiv.classList.add('wrapper-comments');
 divDetails.appendChild(commentsDiv);
+} else {
+    commentsDiv.innerText = '';
+}
 fetch(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
 .then(res=>res.json())
-.then(comments=> {comments.forEach(comment=>{
-    commentsDiv.appendChild(renderObject(comment)); // <- один коментар = один елемент
+.then(comments=> {comments.forEach(comment=> {
+    const divComment = document.createElement('div');
+    divComment.classList.add('comment'); // клас для стилізації
+    divComment.appendChild(renderObject(comment));
+
+    commentsDiv.appendChild(divComment);
+
+
 })
 
+})
 })
