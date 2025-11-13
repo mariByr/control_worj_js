@@ -11,18 +11,24 @@
 </head>
 <body>
 <div class="wrapper">
+    <div class="left">
     <h1>Test</h1>
     <form id="form1" name="pairs-form">
+        <div class="input-block">
+            <label >Name/Value</label>
     <input id="pairInput" type="text" name="pairInput" placeholder="Enter pair" e.g Name=Value>
+        </div>
     <button id="addButton">Add</button>
     </form>
-    <div class="result">
+        <label >Name</label>
         <ul id="list"></ul>
-        <div class="buttons">
+    </div>
+        <div class="right">
             <button id="sortName"> Sort by name</button>
             <button id="sortValues">Sort by value</button>
             <button id="deleteBtn">Delete</button>
         </div>
+
     </div>
 </div>
 <script src="main.js"></script>

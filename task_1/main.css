@@ -11,38 +11,39 @@
     width: 100%;
     height: 100vh;
     display: flex;
-    flex-direction: column;
     background: lightblue;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    padding-top: 100px;
+    padding:20px;
+}
+.left{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 h1{
     font-size: 50px;
 }
-#form1form{
+#form1{ width: 100%;
     display: flex;
-    gap: 50px;
-
+    flex-direction: row;
+   justify-content: space-between;
+    flex-grow: 1;
+    gap: 20px;
 }
 input{
-    width: 400%;
+    width: 40%;
 }
 
-.result {
+.right {
     display: flex;
-    justify-content: space-between;
-    gap: 50px;
+    flex-direction: column;
+    gap: 20px;
+
 }
 #list{
     border: 1px;
     height: 70vh;
-    border: 1px;
+    border: 1px solid black;
 
-}
-.buttons{
-    display: flex;
-    flex-direction: column;
-
-    justify-content: flex-start;
 }
