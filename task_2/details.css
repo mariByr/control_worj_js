@@ -12,7 +12,8 @@
     padding: 10px;
 }
 
-.rendered-object{ width:50%;
+.rendered-object{
+    width:50%;
     background-color: steelblue;
     margin: 0 auto;
     text-align: center;

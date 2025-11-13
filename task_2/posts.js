@@ -3,7 +3,6 @@
 //
 const objectPost = JSON.parse(localStorage.getItem('currentPost'));
 const postId = + objectPost.id;
-console.log(postId);
 const divDetails = document.getElementById('page-wrapper');
 const h2 = document.createElement('h2');
 h2.innerText = `Information about the selected post`;
@@ -33,17 +32,12 @@ divDetails.appendChild(commentsDiv);
 } else {
     commentsDiv.innerText = '';
 }
+
 fetch(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`)
 .then(res=>res.json())
 .then(comments=> {comments.forEach(comment=> {
-    const divComment = document.createElement('div');
-    divComment.classList.add('comment'); // клас для стилізації
-    divComment.appendChild(renderObject(comment));
-
-    commentsDiv.appendChild(divComment);
-
+    commentsDiv.appendChild(renderObject(comment));
 
 })
-
 })
 })

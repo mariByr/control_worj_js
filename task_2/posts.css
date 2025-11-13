@@ -2,8 +2,9 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
+    font-family: 'Montserrat', sans-serif;
 }
+
 #page-wrapper{
     width: 100%;
     display: flex;
@@ -11,9 +12,9 @@
     padding: 10px;
     gap: 10px;
   }
+
 .post{
     padding: 10px;
-
 }
 .wrapper-comments{
     width: 100%;
@@ -29,7 +30,7 @@
     border: 1px solid white;
     background-color: grey;
 }
-.comment{
+.rendered-object{
     background: #f9fafb;
     border: 1px solid #d1d5db;
     border-radius: 8px;
