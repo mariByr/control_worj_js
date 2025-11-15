@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -7,42 +7,64 @@
 
 
 }
-.wrapper{
-    width: 100%;
-    height: 100vh;
+.wrapper {
+    width: 800px;
+    margin: 20px auto;
+    font-family: sans-serif;
+}
+
+/* верхній рядок: форма + Add */
+.row-top {
     display: flex;
-    background: lightblue;
-    align-items: flex-start;
     justify-content: space-between;
-    padding:20px;
+    align-items: flex-end;   /* низ інпута = низ кнопки Add */
+    gap: 20px;
+    margin-bottom: 10px;
 }
-.left{
+
+/* форма зліва */
+.left-top {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-}
-h1{
-    font-size: 50px;
-}
-#form1{ width: 100%;
-    display: flex;
-    flex-direction: row;
-   justify-content: space-between;
-    flex-grow: 1;
-    gap: 20px;
-}
-input{
-    width: 40%;
+    gap: 4px;
 }
 
-.right {
+#pairInput {
+    width: 100%;
+}
+
+/* заголовок списку */
+h2 {
+    margin: 0 0 10px 0;
+}
+
+/* нижній рядок: ul + кнопки сорту */
+.row-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;   /* верх ul = верх Sort by name */
+    gap: 20px;
+}
+
+/* сам список, без додаткових div */
+#list {
+    flex: 1;
+    margin: 0;
+    list-style: none;
+    padding: 10px;
+    border: 1px solid #000;
+    min-height: 300px;
+}
+
+/* колонка з кнопками (і Add, і Sort/Value/Delete) */
+.right-buttons {
+    width: 180px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-
+    align-items: flex-start;    /* ВСІ кнопки по лівому краю */
 }
-#list{
-      height: 70vh;
-    border: 1px solid black;
 
+.right-buttons button + button {
+    margin-top: 8px;
 }

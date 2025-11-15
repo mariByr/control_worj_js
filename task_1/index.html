@@ -11,25 +11,46 @@
 </head>
 <body>
 <div class="wrapper">
-    <div class="left">
     <h1>Test</h1>
-    <form id="form1" name="pairs-form">
-        <div class="input-block">
-            <label >Name/Value</label>
-    <input id="pairInput" type="text" name="pairInput" placeholder="Enter pair" Name=Value>
+
+    <!-- ВЕРХНІЙ РЯДОК: форма зліва, кнопка справа -->
+    <div class="row-top">
+        <form id="pairForm" class="left-top">
+            <label for="pair-input">Name/Value</label>
+            <input
+                    id="pair-input"
+                    name="pairInput"
+                    type="text"
+                    placeholder="Enter pair Name=Value"
+            />
+        </form>
+
+        <div class="right-buttons">
+
+            <button
+                    id="addButton"
+                    type="submit"
+                    form="pairForm"
+            >Add</button>
         </div>
-    <button id="addButton">Add</button>
-    </form>
-        <label >Name</label>
-        <ul id="list"></ul>
     </div>
-        <div class="right">
-            <button id="sortName"> Sort by name</button>
-            <button id="sortValues">Sort by value</button>
+
+    <!-- заголовок списку на всю ширину -->
+    <h2>Name/Value Pair List</h2>
+
+    <!-- НИЖНІЙ РЯДОК: ul + кнопки сортування -->
+    <div class="row-bottom">
+        <ul id="list"></ul>
+
+        <div class="right-buttons">
+            <button id="sortName">Sort by name</button>
+            <button id="sortValue">Sort by value</button>
             <button id="deleteBtn">Delete</button>
         </div>
-
     </div>
+</div>
+
+
 
 <script src="main.js"></script>
 </body>

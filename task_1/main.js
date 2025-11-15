@@ -1,6 +1,6 @@
 
-const formsPair= document.forms['pairs-form'];
-const pairInput = document.getElementById('pairs-input');
+const formsPair= document.getElementById("pairForm");
+const pairInput = document.getElementById('pair-input');
 const list=document.getElementById('list');
 const addBtn= document.getElementById('addButton');
 const sortName=document.getElementById('sortName');
