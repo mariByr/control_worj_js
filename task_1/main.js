@@ -1,9 +1,9 @@
-const formsPair = document.getElementById("pairForm");
-const pairInput = document.getElementById('pair-input');
-const list = document.getElementById('list');
+const pairInput = document.getElementById('pairInput');
 const addBtn = document.getElementById('addButton');
 const sortName = document.getElementById('sortName');
 const sortValue = document.getElementById('sortValue');
+const errorMsg = document.getElementById('errorMsg');
+const deleteButton = document.getElementById('deleteBtn');
 let pairs = [];
 
 //create functions
@@ -17,34 +17,72 @@ function loadFromStorage() {
     }
 }
 
+
+const list = document.getElementById('list');
+
 function renderList() {
-    list.innertext = "";
-    for (const {name, value} of pairs) {
+    list.innerHTML = '';
+
+    pairs.forEach(pair => {
         const li = document.createElement('li');
-        li.innerText = `${name} = ${value}`;
+        li.textContent = `${pair.name} = ${pair.value}`;
+
+        // клік по пункту → виділення / зняття виділення
+        li.addEventListener('click', () => {
+            li.classList.toggle('selected');
+        });
+
         list.appendChild(li);
-    }
+    });
 }
 
-formsPair.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const text = formsPair.pairInput.value.trim();
+
+addBtn.addEventListener('click', (e) => {
+    const text = pairInput.value.trim();
     const validData = text.match(/^\s*([\p{L}\p{M}\p{N}_-]+)\s*=\s*([\p{L}\p{M}\p{N}_-]+)\s*$/u)
     if (!validData) {
+        pairInput.classList.add('invalid')
+        errorMsg.style.display = "block";
         console.log('error');
         return;
     }
+    pairInput.classList.remove("invalid");
+    errorMsg.style.display = "none";
+    // ✓ якщо все ОК — забираємо помилку
+
+
+    pairInput.value = "";
     const [, name, value] = validData;
     pairs.push({name, value});
     saveToStorage();
     renderList();
-    formsPair.reset;
+    pairInput.value = "";
+
 })
 
 loadFromStorage();
 
 renderList();
 
-sortName.addEventListener('click', () => {
+sortName.addEventListener("click", () => {
+    pairs.sort((a, b) => a.name.localeCompare(b.name));
+    renderList();
+    saveToStorage(); // зберегти відсортований варіант
+});
+sortValue.addEventListener("click", () => {
+    pairs.sort((a, b) => a.value.localeCompare(b.value));
+    renderList();
+    saveToStorage(); // зберегти відсортований варіант
+});
+deleteButton.addEventListener('click', () => {
+    // усі <li> в списку
+    const items = Array.from(list.children);
 
-})
+    // залишаємо тільки ті пари, чиї <li> НЕ мають клас selected
+    pairs = pairs.filter((pair, index) => {
+        return !items[index].classList.contains('selected');
+    });
+
+    saveToStorage();
+    renderList();
+});
