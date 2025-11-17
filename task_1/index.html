@@ -10,27 +10,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
           rel="stylesheet">
+    <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="style-481-768.css">
+    <link rel="stylesheet" href="style-0-480.css">
 </head>
 <body>
 <div class="page">
     <div class="card">
         <h1>Test</h1>
         <div class="layout">
-            <!-- ЛІВА КОЛОНКА -->
-            <div class="left">
-                <label for="pairInput">Name/Value Pair</label>
-                <input id="pairInput" type="text" placeholder="Name=Value"/>
-                <p id="errorMsg" class="error-message">Invalid format. Use Name=Value.</p>
 
-                <h2>Name/Value Pair List</h2>
-                <ul id="list"></ul>
-            </div>
-
-            <!-- ПРАВА КОЛОНКА ВСІХ КНОПОК -->
-
-            <div class="buttons-column">
+            <div class="inputing">
+                <div class="input-div">
+                    <label for="pairInput">Name/Value Pair</label>
+                    <input id="pairInput" type="text" placeholder="Name=Value"/>
+                    <p id="errorMsg" class="error-message">Invalid format. Use Name=Value.</p>
+                </div>
                 <button class="btn-add" id="addButton">Add</button>
+            </div>
+            <div class="result">
+                <h2>Name/Value Pair List</h2>
+                    <div class="result-buttons">
+                <ul id="list"></ul>
+            <div class="buttons-column">
                 <button id="sortName">Sort by name</button>
                 <button id="sortValue">Sort by value</button>
                 <button id="deleteBtn">Delete</button>
