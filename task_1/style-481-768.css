@@ -1,3 +1,41 @@
 @media screen and (min-width: 481px)  and (max-width: 768px) {
 
+    .layout {
+        flex-direction: column; /* усе в одну колонку */
+        gap: 20px;
+    }
+
+    .left {
+        width: 100%;
+    }
+
+    .buttons-column {
+        width: 100%;
+        display: flex;
+        flex-direction: column; /* кнопки одна під одною */
+        gap: 10px;
+        align-items: stretch; /* кнопки розтягуються на всю ширину */
+    }
+
+    #pairInput {
+        width: 100%;
+    }
+
+    #errorMsg {
+        margin: 5px 0 10px;
+    }
+
+    .btn-add {
+        width: 100%;
+        margin-bottom: 0; /* Add на всю ширину */
+    }
+
+    #list {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    button {
+        width: 100%; /* всі кнопки широкі */
+    }
 }

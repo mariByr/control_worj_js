@@ -1,59 +1,56 @@
-
 .page {
     background: #5a8ab7;
-    height: 100vh;
-    padding: 20px;
-}
-
-/* картка */
-.card {
-    background: #fff;
-    max-width: 1200px;
-    height: 90vh;
-    padding: 32px 40px;
-    margin: 0 auto;
-    border-radius: 6px;
-}
-
-.card h1 {
-    margin-bottom: 32px;
-    font-size: 36px;
+    min-height: 100vh;
+    padding: 16px; /* було 60px – даємо менше, щоб білий блок розрісся */
 }
 
 .layout {
     display: flex;
-    flex-direction: column;
+    align-items: flex-start;
+    gap: 36px; /* було 28 → +30% */
 }
 
-.inputing {
+.left {
+    flex: 1;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.inputing label {
-    font-size: 18px;
-    margin-bottom: 2px;
+.card {
+    background: #fff;
+    width: 100%; /* картка тепер займає всю доступну ширину */
+    max-width: 1400px; /* обмеження, щоб не «розповзтись» на супер широких екранах */
+    min-height: calc(100vh - 32px); /* майже вся висота сторінки (мінус padding .page) */
+    padding: 42px 52px;
+    margin: 0 auto; /* все ще по центру */
+    border-radius: 8px;
+}
+
+.card h1 {
+    font-size: 36px; /* було ~28 → +30% */
+    margin-bottom: 32px;
+}
+
+.left label {
+    font-size: 18px; /* було 14 → +30% */
+}
+
+#errorMsg {
+    overflow: hidden;
+    font-size: 14px;
+    color: red;
 }
 
 #pairInput {
-    width: 100%;
-    padding: 6px 8px;
-    box-sizing: border-box;
-    height: 40px;
+    padding: 5px;
 }
 
-.error-message {
-    display: none;
-    color: red;
-    margin-top: 4px;
-    font-size: 12px;
+.left h2 {
+    font-size: 26px; /* було 20 → +30% */
+    margin: 16px 0 8px 0;
 }
 
-
-h2 {
-    font-size: 20px;
-    /*font-weight: normal;*/
-}
 
 #list {
     list-style: none;
@@ -67,41 +64,27 @@ h2 {
 .buttons-column {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-
+    align-items: flex-start;
+    gap: 14px;
 }
-
 
 .buttons-column button {
-    padding: 4px 12px;
+    font-size: 18px; /* було 14 */
+    padding: 6px 20px; /* було 4px 12px */
+    border-radius: 4px;
+    border: 2px solid #999; /* було 1px */
     white-space: nowrap;
-    font-size: 18px;
-    font-weight: bold;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    background: #f5f5f5;
+    cursor: pointer;
+
 }
 
+
 .btn-add {
-    margin-top: 25px;
+    margin-top: 38px; /* було 28 → +30% */
+    margin-bottom: 65px;
 }
 
 #deleteBtn {
-    margin-top: 20px;
-}
-
-.invalid {
-    border: 2px solid red;
-}
-
-li {
-    padding: 4px;
-}
-
-.selected {
-    background-color: #cfe5ff;
-    border: 1px solid #4a90e2;
-}
-
-.result-buttons {
-    display: flex;
-    justify-content: space-between;
+    margin-top: 16px;
 }

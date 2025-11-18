@@ -16,24 +16,25 @@
     <link rel="stylesheet" href="style-0-480.css">
 </head>
 <body>
+
 <div class="page">
     <div class="card">
+
         <h1>Test</h1>
         <div class="layout">
 
-            <div class="inputing">
-                <div class="input-div">
-                    <label for="pairInput">Name/Value Pair</label>
-                    <input id="pairInput" type="text" placeholder="Name=Value"/>
-                    <p id="errorMsg" class="error-message">Invalid format. Use Name=Value.</p>
-                </div>
-                <button class="btn-add" id="addButton">Add</button>
-            </div>
-            <div class="result">
+            <!-- ЛІВА КОЛОНКА -->
+            <div class="left">
+                <label for="pairInput">Name/Value Pair</label>
+                <input id="pairInput" type="text" placeholder="Name=Value"/>
+                <p id="errorMsg">Invalid input format.Use name=value</p>
                 <h2>Name/Value Pair List</h2>
-                    <div class="result-buttons">
                 <ul id="list"></ul>
+            </div>
+
+            <!-- ПРАВА КОЛОНКА ВСІХ КНОПОК -->
             <div class="buttons-column">
+                <button class="btn-add" id="addButton">Add</button>
                 <button id="sortName">Sort by name</button>
                 <button id="sortValue">Sort by value</button>
                 <button id="deleteBtn">Delete</button>
@@ -43,6 +44,7 @@
 
     </div>
 </div>
+
 
 <script src="main.js"></script>
 </body>
