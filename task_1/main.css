@@ -1,90 +1,143 @@
+body {
+    background-color: #4b84b6;
+}
+
 .page {
-    background: #5a8ab7;
     min-height: 100vh;
-    padding: 16px; /* було 60px – даємо менше, щоб білий блок розрісся */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*gap: 40px;*/
+    padding: 0;
 }
 
-.layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 36px; /* було 28 → +30% */
-}
-
-.left {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
 
 .card {
     background: #fff;
-    width: 100%; /* картка тепер займає всю доступну ширину */
-    max-width: 1400px; /* обмеження, щоб не «розповзтись» на супер широких екранах */
-    min-height: calc(100vh - 32px); /* майже вся висота сторінки (мінус padding .page) */
-    padding: 42px 52px;
-    margin: 0 auto; /* все ще по центру */
+    width: 70%;
+    padding: 52px 52px;
+    margin: 0 auto;
     border-radius: 8px;
+    display: flex;
+    flex-direction: column;
 }
 
 .card h1 {
-    font-size: 36px; /* було ~28 → +30% */
-    margin-bottom: 32px;
+    margin: 0 0 30px;
+    font-size: 36px;
 }
 
-.left label {
-    font-size: 18px; /* було 14 → +30% */
+/* ===== ВЕРХНІЙ БЛОК: LABEL + INPUT + ADD ===== */
+
+.top-grid {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    column-gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 10px;
 }
 
-#errorMsg {
-    overflow: hidden;
+/* блок з лейблом, інпутом і помилкою */
+.input-with-error {
+    display: flex;
+    flex-direction: column;
+}
+
+/* лейбл над інпутом, на всю ширину */
+.label-top {
+    display: block;
     font-size: 14px;
-    color: red;
+    color: #555;
+    margin-bottom: 2px;
 }
+
 
 #pairInput {
-    padding: 5px;
+    padding: 8px 6px;
+    border: 1px solid #aaa;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
 }
 
-.left h2 {
-    font-size: 26px; /* було 20 → +30% */
-    margin: 16px 0 8px 0;
+/* повідомлення про помилку (JS покаже при потребі) */
+.error-message {
+    display: none;
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
 }
 
+
+.btn-add {
+    padding: 4px 16px;
+    font-size: 18px;
+    cursor: pointer;
+    justify-self: flex-start;
+    margin-top: 20px;
+}
+
+/* ===== ЗАГОЛОВОК СПИСКУ ===== */
+
+.card h2 {
+    margin: 18px 0 8px;
+    font-size: 22px;
+}
+
+/* ===== НИЖНІЙ БЛОК: СПИСОК + 3 КНОПКИ ===== */
+
+.grid-bottom {
+    display: grid;
+    grid-template-columns: 1fr 140px; /* ті ж колонки, що й зверху */
+    column-gap: 40px;
+    align-items: flex-start;
+}
 
 #list {
     list-style: none;
-    padding: 14px;
-    border: 2px solid #000;
-    min-height: 60vh; /* список високий – займає більшу частину екрана */
-    font-size: 18px;
     margin: 0;
+    padding: 8px;
+    max-height: 60vh;
+    border: 1px solid #aaa;
+    box-sizing: border-box;
+    font-size: 16px;
+    overflow-y: auto;
+
+
+}
+
+/* елементи списку */
+#list li {
+    padding: 2px 0;
+    cursor: pointer;
+
+
+}
+
+
+/* виділений елемент */
+#list li.selected {
+    background-color: #cfe5ff;
+    border: 1px solid #4a90e2;
 }
 
 .buttons-column {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    gap: 8px;
 }
 
 .buttons-column button {
-    font-size: 18px; /* було 14 */
-    padding: 6px 20px; /* було 4px 12px */
-    border-radius: 4px;
-    border: 2px solid #999; /* було 1px */
-    white-space: nowrap;
-    background: #f5f5f5;
+    min-width: 120px;
+    padding: 4px 12px;
+    font-size: 18px;
     cursor: pointer;
-
 }
 
-
-.btn-add {
-    margin-top: 38px; /* було 28 → +30% */
-    margin-bottom: 65px;
+button {
+    font-family: inherit;
 }
 
 #deleteBtn {
-    margin-top: 16px;
+    margin-top: 20px;
 }

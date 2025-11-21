@@ -12,36 +12,38 @@
           rel="stylesheet">
     <link rel="stylesheet" href="reset.css">
     <link rel="stylesheet" href="main.css">
-    <link rel="stylesheet" href="style-mobil.css">
+
     <link rel="stylesheet" href="style-tablet.css">
+    <link rel="stylesheet" href="style-mobil.css">
 </head>
 <body>
 
 <div class="page">
     <div class="card">
-
         <h1>Test</h1>
-        <div class="layout">
 
-            <!-- ЛІВА КОЛОНКА -->
-            <div class="left">
-                <label for="pairInput">Name/Value Pair</label>
+        <div class="top-grid">
+            <div class="input-with-error">
+                <label class="label-top" for="pairInput">Name/Value Pair</label>
                 <input id="pairInput" type="text" placeholder="Name=Value"/>
-                <p id="errorMsg">Invalid input format.Use name=value</p>
-                <h2>Name/Value Pair List</h2>
-                <ul id="list"></ul>
+                <p id="errorMsg" class="error-message">
+                    Invalid input format. Use name=value
+                </p>
             </div>
+            <button class="btn-add" id="addButton">Add</button>
+        </div>
 
-            <!-- ПРАВА КОЛОНКА ВСІХ КНОПОК -->
+        <h2>Name/Value Pair List</h2>
+
+        <div class="grid-bottom">
+            <ul id="list"></ul>
+
             <div class="buttons-column">
-                <button class="btn-add" id="addButton">Add</button>
                 <button id="sortName">Sort by name</button>
                 <button id="sortValue">Sort by value</button>
                 <button id="deleteBtn">Delete</button>
             </div>
-
         </div>
-
     </div>
 </div>
 
