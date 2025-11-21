@@ -1,4 +1,4 @@
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -6,38 +6,43 @@
     text-decoration: none;
     font-family: 'Montserrat', sans-serif;
 }
-#page-wrapper{
-    width:100%;
+
+#page-wrapper {
+    width: 100%;
     height: 100vh;
     padding: 10px;
 }
 
-.rendered-object{
-    width:50%;
+.rendered-object {
+    width: 50%;
     background-color: steelblue;
     margin: 0 auto;
     text-align: center;
-    font-size: 22px;
-    padding: 10px ;
+    font-size: 20px;
+    padding: 10px;
 }
-.for-block{
+
+.for-block {
     margin: 5px auto;
 }
-.btnPosts{
+
+.btnPosts {
     margin: 20px auto;
     display: block;
     width: 90%;
     height: 40px;
     background-color: darkgrey;
 }
-#posts-container{
+
+#posts-container {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     padding: 10px;
 }
-.titlePost{
+
+.titlePost {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -48,9 +53,13 @@
     border-radius: 10px;
     min-height: 180px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
 }
-.btn-detail{
+
+.btn-detail {
     margin: 5px auto;
     display: block;
     background-color: lightgrey;
+    font-size: 16px;
+    padding: 5px;
 }
