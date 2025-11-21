@@ -17,7 +17,6 @@ function loadFromStorage() {
     }
 }
 
-
 const list = document.getElementById('list');
 
 function renderList() {
@@ -25,7 +24,7 @@ function renderList() {
 
     pairs.forEach(pair => {
         const li = document.createElement('li');
-        li.textContent = `${pair.name} = ${pair.value}`;
+        li.innerText = `${pair.name}=${pair.value}`;
 
         // клік по пункту → виділення / зняття виділення
         li.addEventListener('click', () => {
@@ -36,10 +35,12 @@ function renderList() {
     });
 }
 
-
 addBtn.addEventListener('click', (e) => {
     const text = pairInput.value.trim();
-    const validData = text.match(/^\s*([\p{L}\p{M}\p{N}_-]+)\s*=\s*([\p{L}\p{M}\p{N}_-]+)\s*$/u)
+    const validData = text.match(
+        /^\s*([A-Za-zА-Яа-яЁёЇїІіЄєҐґ][A-Za-zА-Яа-яЁёЇїІіЄєҐґ0-9]*)\s*=\s*([A-Za-zА-Яа-яЁёЇїІіЄєҐґ0-9]+)\s*$/u
+    );
+
     if (!validData) {
         pairInput.classList.add('invalid')
         errorMsg.style.display = "block";
@@ -48,10 +49,8 @@ addBtn.addEventListener('click', (e) => {
     }
     pairInput.classList.remove("invalid");
     errorMsg.style.display = "none";
-    // ✓ якщо все ОК — забираємо помилку
-
-
     pairInput.value = "";
+
     const [, name, value] = validData;
     pairs.push({name, value});
     saveToStorage();

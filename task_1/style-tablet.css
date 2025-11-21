@@ -44,6 +44,7 @@
     }
 
     #list {
+        min-height: 20px;
         max-height: 30vh;
         overflow-y: auto;
     }

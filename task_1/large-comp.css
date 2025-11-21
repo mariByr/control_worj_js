@@ -52,7 +52,6 @@
         display: grid;
         grid-template-columns: 1fr 160px; /* ті ж колонки, що й зверху */
         column-gap: 60px;
-
     }
 
     #list {
@@ -80,7 +79,6 @@
         cursor: pointer;
     }
 
-    /* можна трохи "приглушити" стиль кнопок, як на макеті */
     button {
         font-family: inherit;
     }

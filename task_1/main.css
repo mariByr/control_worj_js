@@ -37,13 +37,11 @@ body {
     margin-bottom: 10px;
 }
 
-/* блок з лейблом, інпутом і помилкою */
 .input-with-error {
     display: flex;
     flex-direction: column;
 }
 
-/* лейбл над інпутом, на всю ширину */
 .label-top {
     display: block;
     font-size: 14px;
@@ -60,7 +58,6 @@ body {
     font-size: 16px;
 }
 
-/* повідомлення про помилку (JS покаже при потребі) */
 .error-message {
     display: none;
     color: red;
@@ -77,14 +74,10 @@ body {
     margin-top: 20px;
 }
 
-/* ===== ЗАГОЛОВОК СПИСКУ ===== */
-
 .card h2 {
     margin: 18px 0 8px;
     font-size: 22px;
 }
-
-/* ===== НИЖНІЙ БЛОК: СПИСОК + 3 КНОПКИ ===== */
 
 .grid-bottom {
     display: grid;
@@ -97,25 +90,20 @@ body {
     list-style: none;
     margin: 0;
     padding: 8px;
+    min-height: 30vh;
     max-height: 60vh;
     border: 1px solid #aaa;
     box-sizing: border-box;
     font-size: 16px;
     overflow-y: auto;
-
-
 }
 
 /* елементи списку */
 #list li {
     padding: 2px 0;
     cursor: pointer;
-
-
 }
 
-
-/* виділений елемент */
 #list li.selected {
     background-color: #cfe5ff;
     border: 1px solid #4a90e2;
