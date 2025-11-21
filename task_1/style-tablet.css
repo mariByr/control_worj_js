@@ -14,8 +14,19 @@
         row-gap: 8px;
     }
 
+    .card h1 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 24px;
+    }
+
     .btn-add {
         width: 100%;
+    }
+
+    .card h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
     }
 
     .grid-bottom {
@@ -24,12 +35,16 @@
         margin-top: 8px;
     }
 
+    .buttons-column {
+        gap: 20px;
+    }
+
     .buttons-column button {
         width: 100%;
     }
 
     #list {
-        max-height: 30%;
+        max-height: 30vh;
         overflow-y: auto;
     }
 }
