@@ -20,10 +20,10 @@ fetch('https://jsonplaceholder.typicode.com/users')
             nameDate.classList.add('user-name');
             nameDate.innerText = `Name: ${user.name}`
             divUser.append(idDate, nameDate);
-            const btnDetail = document.createElement('btn');
+            const btnDetail = document.createElement('button');
             btnDetail.classList.add('btnDetail');
             btnDetail.innerText = `detail`
-            divUser.append(idDate, nameDate, btnDetail);
+            divUser.appendChild(btnDetail);
             divKontainer.appendChild(divUser)
             localStorage.setItem('users', JSON.stringify(usersObject));
 
@@ -32,7 +32,3 @@ fetch('https://jsonplaceholder.typicode.com/users')
             });
         }
     })
-//<a href="./pages/posts.html">Posts</a>
-//btnDetail.addEventListener('click', () => {
-//   window.location.href = `./pages/user-details.html?id=${user.id}`;
-// });

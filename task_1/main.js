@@ -66,13 +66,24 @@ renderList();
 sortName.addEventListener("click", () => {
     pairs.sort((a, b) => a.name.localeCompare(b.name));
     renderList();
-    saveToStorage(); // зберегти відсортований варіант
+    saveToStorage();
 });
+
 sortValue.addEventListener("click", () => {
-    pairs.sort((a, b) => a.value.localeCompare(b.value));
+    function sortByValueSmart(a, b) {
+        const aIsNum = !Number.isNaN(Number(a.value));
+        const bIsNum = !Number.isNaN(Number(b.value));
+        if (aIsNum && bIsNum) {
+            return Number(a.value) - Number(b.value);
+        }
+        return a.value.localeCompare(b.value);
+    }
+
+    pairs.sort(sortByValueSmart);
     renderList();
-    saveToStorage(); // зберегти відсортований варіант
+    saveToStorage();
 });
+
 deleteButton.addEventListener('click', () => {
     // усі <li> в списку
     const items = Array.from(list.children);
@@ -81,7 +92,6 @@ deleteButton.addEventListener('click', () => {
     pairs = pairs.filter((pair, index) => {
         return !items[index].classList.contains('selected');
     });
-
     saveToStorage();
     renderList();
 });
